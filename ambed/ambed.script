@@ -1,0 +1,47 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+for (i = 0; i < 90; i++)
+    frames[i] = Image("frame-" + i + ".png");
+
+logo = Sprite(frames[0]);
+logo.SetX(Window.GetX() + Window.GetWidth() / 2 - 246);
+logo.SetY(Window.GetY() + Window.GetHeight() / 2 - 79);
+
+# refresh runs 50 times a second, frames are 25 per second
+tick = 0;
+fun refresh() {
+    n = Math.Int(tick / 2);
+    if (n < 90) {
+        logo.SetImage(frames[n]);
+        tick++;
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
+
+# disk password prompt
+prompt = Sprite();
+dots = Sprite();
+
+fun center(sprite, image, offset) {
+    sprite.SetImage(image);
+    sprite.SetPosition(Window.GetX() + (Window.GetWidth() - image.GetWidth()) / 2,
+                       Window.GetY() + Window.GetHeight() / 2 + offset, 10);
+    sprite.SetOpacity(1);
+}
+
+fun password(text, bullets) {
+    center(prompt, Image.Text(text, 1, 1, 1), 160);
+    s = " ";
+    for (i = 0; i < bullets; i++)
+        s += "*";
+    center(dots, Image.Text(s, 1, 1, 1), 195);
+}
+
+fun normal() {
+    prompt.SetOpacity(0);
+    dots.SetOpacity(0);
+}
+
+Plymouth.SetDisplayPasswordFunction(password);
+Plymouth.SetDisplayNormalFunction(normal);
